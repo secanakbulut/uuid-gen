@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uuid-gen</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <h1>uuid-gen</h1>
+      <p class="sub">random v4 ids in bulk if you want</p>
+    </header>
+
+    <section class="card controls">
+      <div class="row">
+        <label for="count">count</label>
+        <div class="slider-wrap">
+          <input id="count" type="range" min="1" max="50" value="1" />
+          <span id="countVal" class="len-val">1</span>
+        </div>
+      </div>
+
+      <button id="gen" class="btn primary">generate</button>
+    </section>
+
+    <section class="card list-card">
+      <div class="card-head">
+        <h2>output</h2>
+        <button id="copyAll" class="link">copy all</button>
+      </div>
+      <ul id="list" class="uuid-list">
+        <li class="empty">nothing yet</li>
+      </ul>
+      <div id="copied" class="copied-note" aria-live="polite"></div>
+    </section>
+
+    <section class="card info">
+      <h2>about v4</h2>
+      <p>
+        A v4 uuid is 128 bits, of which 122 are random. The other 6 are fixed: 4 bits mark the version,
+        2 bits mark the variant. Two v4s have nothing in common, which is the whole point.
+      </p>
+      <p class="small">
+        Randomness comes from <code>crypto.getRandomValues</code>. No library, no network call.
+      </p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
