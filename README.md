@@ -1,8 +1,15 @@
 # uuid-gen
 
-Small thing for generating UUIDs in the browser. Pick a count, hit generate, copy what you need.
+Small thing for generating UUIDs in the browser. Two versions: v4 (random) and v7 (time-ordered). You can ask for up to 50 at a time, copy them one by one, or copy the whole list.
 
-Right now only v4 is in. v7 is on my list, mostly because I want time-ordered ids without a separate column.
+## v4 vs v7
+
+A UUID is 128 bits no matter the version. The difference is what you put in those bits.
+
+- **v4**: 122 random bits, 4 bits to mark the version, 2 bits for the variant. Two v4s generated back to back have no relationship to each other.
+- **v7**: the first 48 bits are a Unix millisecond timestamp, then 74 random bits, then the same 6 fixed bits. Because the timestamp is at the high end, v7 ids sort by creation time when ordered as strings or as integers. That makes them nicer as primary keys, you get rough time order without an extra column.
+
+Randomness comes from `crypto.getRandomValues`, no library involved.
 
 ## Running it
 
@@ -18,7 +25,7 @@ open index.html
 
 - `index.html` markup
 - `style.css` styling
-- `script.js` generator, copy logic
+- `script.js` v4 and v7 generation, copy logic
 
 ## License
 

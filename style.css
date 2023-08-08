@@ -67,6 +67,32 @@ html, body {
   text-transform: lowercase;
 }
 
+.seg {
+  display: flex;
+  gap: 6px;
+  background: var(--surface-2);
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.seg-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  padding: 6px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: "JetBrains Mono", monospace;
+}
+
+.seg-btn.active {
+  background: var(--accent);
+  color: #0c1310;
+  font-weight: 600;
+}
+
 .slider-wrap {
   flex: 1;
   display: flex;
@@ -141,6 +167,31 @@ html, body {
   padding: 14px;
   font-size: 15px;
   margin-top: 6px;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 10px;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: var(--muted);
+  text-transform: lowercase;
+  margin-bottom: 4px;
+}
+
+.metric-value {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 17px;
+}
+
+.note {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
 }
 
 .card-head {
@@ -247,17 +298,19 @@ html, body {
 
 .info p.small { font-size: 12px; color: var(--muted); }
 
-.info code {
+.info code, .info strong {
   background: var(--surface-2);
   padding: 1px 6px;
   border-radius: 4px;
   font-family: "JetBrains Mono", "SF Mono", Menlo, monospace;
   font-size: 12px;
   color: var(--accent);
+  font-weight: normal;
 }
 
 @media (max-width: 480px) {
   .top h1 { font-size: 30px; }
+  .meta-row { flex-direction: column; gap: 10px; }
 }
 
 :focus-visible {

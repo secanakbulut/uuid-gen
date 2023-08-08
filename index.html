@@ -10,10 +10,18 @@
   <main class="wrap">
     <header class="top">
       <h1>uuid-gen</h1>
-      <p class="sub">random v4 ids in bulk if you want</p>
+      <p class="sub">v4 random ids and v7 time-ordered ids, in bulk if you want</p>
     </header>
 
     <section class="card controls">
+      <div class="row">
+        <label>version</label>
+        <div class="seg">
+          <button class="seg-btn active" data-ver="4">v4</button>
+          <button class="seg-btn" data-ver="7">v7</button>
+        </div>
+      </div>
+
       <div class="row">
         <label for="count">count</label>
         <div class="slider-wrap">
@@ -23,6 +31,24 @@
       </div>
 
       <button id="gen" class="btn primary">generate</button>
+    </section>
+
+    <section class="card meta">
+      <div class="meta-row">
+        <div class="metric">
+          <div class="metric-label">total bits</div>
+          <div id="totalBits" class="metric-value">128</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">random bits</div>
+          <div id="randBits" class="metric-value">122</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">timestamp bits</div>
+          <div id="tsBits" class="metric-value">0</div>
+        </div>
+      </div>
+      <div id="note" class="note">v4 is fully random, except for the 4 version bits and the 2 variant bits.</div>
     </section>
 
     <section class="card list-card">
@@ -37,10 +63,16 @@
     </section>
 
     <section class="card info">
-      <h2>about v4</h2>
+      <h2>about the two versions</h2>
       <p>
-        A v4 uuid is 128 bits, of which 122 are random. The other 6 are fixed: 4 bits mark the version,
-        2 bits mark the variant. Two v4s have nothing in common, which is the whole point.
+        <strong>v4</strong> is 122 random bits plus 4 version bits and 2 variant bits, packed into the standard
+        128-bit layout. Two v4s generated a millisecond apart have nothing in common, which is usually fine
+        but means they do not sort by time.
+      </p>
+      <p>
+        <strong>v7</strong> puts a 48-bit Unix millisecond timestamp at the front, then 74 random bits, then the
+        same 6 fixed bits. Because the timestamp is the high part of the id, v7s sort by creation time when
+        you order them as strings or as integers. Useful as a primary key.
       </p>
       <p class="small">
         Randomness comes from <code>crypto.getRandomValues</code>. No library, no network call.
