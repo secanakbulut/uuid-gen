@@ -1,5 +1,10 @@
 # uuid-gen
 
+<p align="center">
+  <img src="docs/screenshot.png" width="48%"/>
+  <img src="docs/screenshot-2.png" width="48%"/>
+</p>
+
 Small thing for generating UUIDs in the browser. Two versions: v4 (random) and v7 (time-ordered). You can ask for up to 50 at a time, copy them one by one, or copy the whole list.
 
 ## v4 vs v7
